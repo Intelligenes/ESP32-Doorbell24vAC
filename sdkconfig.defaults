@@ -1,0 +1,4 @@
+# 1 ms scheduler tick keeps the 5 ms detector poll accurate.
+CONFIG_FREERTOS_HZ=1000
+# No radio is used. 80 MHz is ample for the synthesizer and trims idle current.
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_80=y

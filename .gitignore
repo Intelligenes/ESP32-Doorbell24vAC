@@ -53,3 +53,12 @@ dkms.conf
 
 # debug information files
 *.dwo
+
+# ESP-IDF and host test build output
+build/
+sdkconfig
+sdkconfig.old
+managed_components/
+test/host/test_press_detector
+test/host/test_chime_synth
+test/host/render_wav
