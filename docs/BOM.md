@@ -6,7 +6,7 @@ Tick each line you already own. Quantities are for one unit.
 
 | Done | Part | Spec that matters | Qty |
 |---|---|---|---|
-| [ ] | ESP32-S3 dev board | ESP32-S3-DevKitC-1 (N8, N8R2, N16R8) or equivalent. Needs 3V3, 5V, GND and GPIO 0, 4, 5, 6, 7, 10 | 1 |
+| [ ] | ESP32-S3 dev board | ESP32-S3-DevKitC-1 (N8, N8R2, N16R8) or equivalent. Needs 5V, GND and GPIO 0, 5, 7, 8, 9, 10 | 1 |
 | [ ] | USB phone charger and cable | 5 V, 1 A or more, with a cable to the board's USB-C port | 1 |
 | [ ] | MAX98357A I2S amplifier breakout | The Adafruit-style 7-pin board (VIN, GND, SD, GAIN, DIN, BCLK, LRC) | 1 |
 | [ ] | Speaker | 4 or 8 ohm, 3 W, 40 to 57 mm full range | 1 |
@@ -21,11 +21,11 @@ Tick each line you already own. Quantities are for one unit.
 
 | Done | Part | Spec that matters | Qty |
 |---|---|---|---|
-| [ ] | PC817 optocoupler module | 2-channel isolation board (only one channel is used). A bare PC817 (DIP-4) with a 10 kohm pull-up to 3V3 also works | 1 |
+| [ ] | PC817 optocoupler module | 2-channel isolation board with screw terminals (`IN`/`G` inputs, `V`/`G` outputs; only one channel is used). A bare PC817 (DIP-4) with a 10 kohm pull-up to 3V3 also works | 1 |
 | [ ] | Diode | 1N4007. It blocks the negative half-cycles that would break the LED. Mandatory | 1 |
 | [ ] | Resistor R1 | 4.7 kohm, 1/4 W. See the note below about the module's own resistor | 1 |
 
-**Resistor value.** Boards of this type carry a series resistor on the LED input, usually a small SMD part marked `331` (330 ohm), `102` (1 kohm) or `472` (4.7 kohm). Aim for about 5 kohm in total. With `331` or `102`, use 4.7 kohm for R1. With `472` or higher, replace R1 with a wire.
+**Resistor value.** The common 2-channel module already has a series resistor on each LED input (about 2 kohm, marked `202`, on the board photographed for this project). With R1 = 4.7 kohm the total is about 6.7 kohm, which suits 24 VAC. Keep R1: the onboard resistor is a small SMD part and cannot take 24 VAC alone. If your module's input resistor is much larger (10 kohm or more), reduce R1 so that the total stays under about 8 kohm.
 
 ## Not used
 

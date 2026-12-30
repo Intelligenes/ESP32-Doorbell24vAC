@@ -17,17 +17,19 @@
 #define CHIME_VOLUME        0.6f
 #define CHIME_SAMPLE_RATE   22050
 
-/* ---- Pins (ESP32-S3-DevKitC-1) -------------------------------------------
+/* ---- Pins -----------------------------------------------------------------
+ * The amplifier pads LRC, BCLK, DIN, GAIN and SD sit over GPIO9, 8, 7, 6 and 5
+ * when the breakout is mounted directly above the header (GAIN is unused).
  * Avoided on purpose: GPIO0/3/45/46 (strapping, except the BOOT test button),
  * GPIO19/20 (USB), GPIO26 to 37 (flash and PSRAM).
  */
 #define SENSE_GPIO          10   /* optocoupler collector, pulled up to 3V3 */
 #define TEST_BUTTON_GPIO    0    /* BOOT button, bench test without 24 VAC */
 
-#define I2S_BCLK_GPIO       4
-#define I2S_LRCK_GPIO       5
-#define I2S_DOUT_GPIO       6
-#define AMP_EN_GPIO         7    /* MAX98357A SD pin, high = amplifier on */
+#define I2S_BCLK_GPIO       8
+#define I2S_LRCK_GPIO       9
+#define I2S_DOUT_GPIO       7
+#define AMP_EN_GPIO         5    /* MAX98357A SD pin, high = amplifier on */
 
 #define BUZZER_GPIO         15
 

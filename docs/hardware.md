@@ -5,18 +5,18 @@ See [`wiring.svg`](wiring.svg) for the connection diagram and [`BOM.md`](BOM.md)
 ## Button sense circuit
 
 ```
-24 VAC leg A --- push button --- R1 4.7k ---|>|--- IN+  (PC817 module, channel 1)
+24 VAC leg A --- push button --- R1 4.7k ---|>|--- IN+  (PC817 module, channel 1, terminal IN1)
                                            D1 1N4007, band toward the module
-24 VAC leg B ------------------------------------- IN-
+24 VAC leg B ------------------------------------- G (input side)
 
-module VCC  -> ESP32 3V3        module OUT1 -> GPIO10        module GND -> GND
+module V1 -> GPIO10             module G (output side) -> ESP32 GND
 ```
 
 **Why the diode.** A PC817 LED is rated for 6 V of reverse voltage, and 24 VAC reaches 34 V peak. D1 blocks every negative half-cycle (it sees up to 34 V in reverse and is rated for 1000 V). The LED conducts on the positive half-cycles only, so the output falls once per AC cycle: 50 edges per second on 50 Hz, 60 on 60 Hz.
 
-**Current.** With R1 = 4.7 kohm plus a typical 1 kohm module resistor, the LED peaks at about 5.8 mA ((34 V - 1.2 V) / 5.7 kohm) and averages under 2 mA. R1 dissipates under 0.05 W. The PC817 current transfer ratio (50 percent or higher at 5 mA) is enough to saturate the open-collector output against its pull-up.
+**Current.** The module carries a series resistor of about 2 kohm on its LED input (the SMD parts read `202`). With R1 = 4.7 kohm that makes about 6.7 kohm, so the LED peaks at about 4.9 mA ((34 V - 1.2 V) / 6.7 kohm) and averages under 2 mA. R1 dissipates about 0.03 W and the onboard resistor about 0.012 W. R1 must stay: without it the peak would reach 17 mA and the small SMD resistor would dissipate about 0.15 W. The PC817 current transfer ratio (50 percent or higher at 5 mA) is far more than needed to pull GPIO10 low against the internal pull-up of about 45 kohm (under 0.1 mA).
 
-**Output voltage.** Power the module's output side from 3V3. If the board has jumpers that select a 3.3 V or 5 V pull-up, choose 3.3 V. A 5 V pull-up would put 5 V on a GPIO.
+**Output side.** The module has only two output terminals per channel, `V` and `G`: the open-collector output and its ground, with no supply terminal. Power is not needed there. The ESP32's internal pull-up holds GPIO10 high between pulses, and the output pulls it to ground while the LED is lit. Input and output grounds are separate, which preserves the isolation.
 
 **Detector timing.** Edges are one AC cycle apart (20 ms at 50 Hz, 16.7 ms at 60 Hz). A press needs 4 edges inside 100 ms, so the earliest detection is the fourth edge, 60 ms after the first on 50 Hz. A release is declared after 55 ms without an edge, which tolerates one dropped cycle (a 40 ms gap). These are the `SENSE_HALF_WAVE 1` values in the sketch and in `main/config.h`.
 
@@ -24,7 +24,7 @@ module VCC  -> ESP32 3V3        module OUT1 -> GPIO10        module GND -> GND
 
 ## Audio
 
-The MAX98357A receives I2S at 22.05 kHz, 16-bit, the same sample in both slots. Its SD pin (GPIO7) is driven low between chimes, which silences idle hiss and cuts standby current. The default volume of 0.6 keeps the estimated amplifier peak near 1.5 W into 4 ohm. A 1 A charger covers that. At volume 1.0 into 4 ohm the amplifier can draw about 0.65 A at the 5 V rail, so use a charger rated 1 A or more and add the optional 470 uF capacitor.
+The MAX98357A receives I2S at 22.05 kHz, 16-bit, the same sample in both slots. Its SD pin (GPIO5) is driven low between chimes, which silences idle hiss and cuts standby current. The default volume of 0.6 keeps the estimated amplifier peak near 1.5 W into 4 ohm. A 1 A charger covers that. At volume 1.0 into 4 ohm the amplifier can draw about 0.65 A at the 5 V rail, so use a charger rated 1 A or more and add the optional 470 uF capacitor.
 
 ## Wiring the bell loop
 
