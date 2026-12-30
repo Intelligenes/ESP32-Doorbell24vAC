@@ -1,24 +1,23 @@
-# Hardware notes: PC817 build
+# Hardware notes: PC814 / EL814 build
 
 See [`wiring.svg`](wiring.svg) for the connection diagram and [`BOM.md`](BOM.md) for the parts list.
 
 ## Button sense circuit
 
 ```
-24 VAC leg A --- push button --- R1 4.7k ---|>|--- IN+  (PC817 module, channel 1)
-                                           D1 1N4007, band toward the module
-24 VAC leg B ------------------------------------- IN-
+24 VAC leg A --- push button --- R1 4.7k --- pin 1  (PC814 / EL814)
+24 VAC leg B ------------------------------- pin 2
 
-module VCC  -> ESP32 3V3        module OUT1 -> GPIO10        module GND -> GND
+pin 4 (collector) -> GPIO10, and R2 10k to 3V3        pin 3 (emitter) -> GND
 ```
 
-**Why the diode.** A PC817 LED is rated for 6 V of reverse voltage, and 24 VAC reaches 34 V peak. D1 blocks every negative half-cycle (it sees up to 34 V in reverse and is rated for 1000 V). The LED conducts on the positive half-cycles only, so the output falls once per AC cycle: 50 edges per second on 50 Hz, 60 on 60 Hz.
+**Why this part.** The PC814 family has two LEDs in anti-parallel inside one package, so both half-cycles of the AC drive the photo-transistor and no diode or rectifier is needed. The collector falls once per half-cycle: 100 edges per second on 50 Hz, 120 on 60 Hz.
 
-**Current.** With R1 = 4.7 kohm plus a typical 1 kohm module resistor, the LED peaks at about 5.8 mA ((34 V - 1.2 V) / 5.7 kohm) and averages under 2 mA. R1 dissipates under 0.05 W. The PC817 current transfer ratio (50 percent or higher at 5 mA) is enough to saturate the open-collector output against its pull-up.
+**Current.** With 24 VAC (34 V peak) across R1 = 4.7 kohm and the LED (about 1.2 V), the LED sees roughly 5 mA RMS and 7 mA peak. R1 dissipates about 0.11 W at 24 V and 0.15 W on a 28 V unloaded transformer, so a 1/2 W part gives comfortable margin. The photo-transistor saturates against the 10 kohm pull-up with a large reserve, and it still switches on a 12 VAC source (about 3.4 mA peak).
 
-**Output voltage.** Power the module's output side from 3V3. If the board has jumpers that select a 3.3 V or 5 V pull-up, choose 3.3 V. A 5 V pull-up would put 5 V on a GPIO.
+**Edge train.** The LED conducts except within a few volts of each zero crossing, so the collector rises for about 0.7 ms every half-cycle. That is far longer than the optocoupler turn-off time at this load. The firmware counts edges rather than reading a level, which also rejects a stray interference pulse.
 
-**Detector timing.** Edges are one AC cycle apart (20 ms at 50 Hz, 16.7 ms at 60 Hz). A press needs 4 edges inside 100 ms, so the earliest detection is the fourth edge, 60 ms after the first on 50 Hz. A release is declared after 55 ms without an edge, which tolerates one dropped cycle (a 40 ms gap). These are the `SENSE_HALF_WAVE 1` values in the sketch and in `main/config.h`.
+**Detector timing.** Edges are 10 ms apart at 50 Hz and 8.3 ms at 60 Hz. A press needs 4 edges inside 60 ms (the fourth edge, 30 ms after the first, on 50 Hz). A release is declared after 35 ms without an edge, which tolerates one dropped half-cycle. These are the `SENSE_HALF_WAVE 0` values in the sketch and in `main/config.h`.
 
 **Isolation.** The optocoupler is the only connection between the bell loop and the logic side. In a retrofit the loop can come from an unrelated transformer with no shared reference.
 
@@ -30,7 +29,7 @@ The MAX98357A receives I2S at 22.05 kHz, 16-bit, the same sample in both slots. 
 
 **Retrofit, replacing a mechanical chime.** The chime's TRANS terminal is transformer leg B. Its FRONT terminal (and REAR, wired in parallel if you use two buttons) is the wire coming back from the button, so it takes the place of "push button" in the diagram. Because the sense circuit draws only a few milliamps, no extra power connection is needed at the chime location.
 
-**New installation.** Transformer leg A goes to one side of each push button (buttons wire in parallel). The other side of the button goes to R1. Transformer leg B goes straight to IN-.
+**New installation.** Transformer leg A goes to one side of each push button (buttons wire in parallel). The other side of the button goes to R1. Transformer leg B goes straight to optocoupler pin 2.
 
 ## Limitations
 

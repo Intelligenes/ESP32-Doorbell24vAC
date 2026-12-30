@@ -47,7 +47,7 @@ static const uint32_t RING_LOCKOUT_MS = 4000; // minimum time between chimes
 //       16.7 ms on 60 Hz).
 //   0 = PC814 or EL814 (AC-input). Both half-cycles light the LED, so there are
 //       two edges per cycle (10 ms apart on 50 Hz, 8.3 ms on 60 Hz).
-#define SENSE_HALF_WAVE 1
+#define SENSE_HALF_WAVE 0
 
 // A press needs 4 edges inside PD_WINDOW_US and ends after PD_RELEASE_US
 // without an edge. The release time tolerates one missing edge.

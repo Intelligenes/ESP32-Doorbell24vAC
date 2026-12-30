@@ -35,7 +35,7 @@
  * 1 = PC817 (DC-input) behind a series 1N4007: one edge per AC cycle.
  * 0 = PC814 or EL814 (AC-input): two edges per AC cycle.
  */
-#define SENSE_HALF_WAVE     1
+#define SENSE_HALF_WAVE     0
 
 /* Ignore further presses for this long after a chime starts. */
 #define RING_LOCKOUT_MS     4000

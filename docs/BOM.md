@@ -1,4 +1,4 @@
-# Bill of materials: PC817 build (branch `pc817`)
+# Bill of materials: PC814 / EL814 build (branch `pc814`)
 
 Tick each line you already own. Quantities are for one unit.
 
@@ -21,11 +21,12 @@ Tick each line you already own. Quantities are for one unit.
 
 | Done | Part | Spec that matters | Qty |
 |---|---|---|---|
-| [ ] | PC817 optocoupler module | 2-channel isolation board (only one channel is used). A bare PC817 (DIP-4) with a 10 kohm pull-up to 3V3 also works | 1 |
-| [ ] | Diode | 1N4007. It blocks the negative half-cycles that would break the LED. Mandatory | 1 |
-| [ ] | Resistor R1 | 4.7 kohm, 1/4 W. See the note below about the module's own resistor | 1 |
+| [ ] | AC-input optocoupler | PC814, EL814 or LTV-814 (two anti-parallel LEDs, 4 pins). Most vendors stock only the SOP-4 package | 1 |
+| [ ] | SOP-4 to DIP adapter board | Only if the optocoupler is SMD. Skip for a DIP part | 1 |
+| [ ] | Resistor R1 | 4.7 kohm, 1/2 W (it dissipates about 0.11 W at 24 VAC, 0.15 W on an unloaded 28 V transformer) | 1 |
+| [ ] | Resistor R2 | 10 kohm, 1/4 W, pull-up from the collector to 3V3 | 1 |
 
-**Resistor value.** Boards of this type carry a series resistor on the LED input, usually a small SMD part marked `331` (330 ohm), `102` (1 kohm) or `472` (4.7 kohm). Aim for about 5 kohm in total. With `331` or `102`, use 4.7 kohm for R1. With `472` or higher, replace R1 with a wire.
+A PC817 does not work here without extra parts. See the `pc817` branch for a build around it.
 
 ## Not used
 

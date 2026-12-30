@@ -13,7 +13,7 @@ The two builds differ only in the optocoupler circuit and one firmware constant.
 | [`pc817`](../../tree/pc817) (also `main`) | PC817 (DC-input), often sold as a 2-channel module | one 1N4007 in series | 1 (half-wave) |
 | [`pc814`](../../tree/pc814) | PC814, EL814 or LTV-814 (AC-input), mostly SOP-4 | none | 2 (full-wave) |
 
-The PC817 build is the easier one to source and wire. AC-input parts are mostly SMD, so they need a SOP-to-DIP adapter board. You are on the **pc817** branch.
+The PC817 build is the easier one to source and wire. AC-input parts are mostly SMD, so they need a SOP-to-DIP adapter board. You are on the **pc814** branch.
 
 ## What you need
 
@@ -22,7 +22,7 @@ The full checklist is in [`docs/BOM.md`](docs/BOM.md). In short:
 - ESP32-S3 dev board (ESP32-S3-DevKitC-1 or equivalent)
 - 5 V USB phone charger, 1 A or more, and a USB-C cable
 - MAX98357A I2S amplifier breakout and a 4 or 8 ohm, 3 W speaker
-- PC817 optocoupler module, one 1N4007 diode, one 4.7 kohm resistor
+- AC-input optocoupler (PC814, EL814 or LTV-814), one 4.7 kohm resistor and one 10 kohm resistor
 - 24 VAC doorbell transformer and an unlit push button
 
 [`docs/hardware.md`](docs/hardware.md) explains why each value was chosen and how to power the unit from the bell transformer instead of a charger.
@@ -46,13 +46,13 @@ Pins, volume, output type (I2S chime or passive buzzer) and the lockout time are
 ## Test sequence
 
 1. Wire only the amplifier and speaker, upload, and press the BOOT button. The chime should play and the serial monitor (115200 baud) shows `ring (test button)`.
-2. Wire the sense circuit and connect 24 VAC through a switch. The monitor prints `sense: N edges in the last second` (about 50 or 60 on this branch), then `ring (bell loop)`.
+2. Wire the sense circuit and connect 24 VAC through a switch. The monitor prints `sense: N edges in the last second` (about 100 on 50 Hz mains, 120 on 60 Hz), then `ring (bell loop)`.
 
 A DC supply cannot test the sense input. The detector needs an AC edge train.
 
 ## How it works
 
-1. The bell loop runs through R1 to the optocoupler LED. While the button is held, the photo-transistor falls once per half-wave (or full-wave) cycle.
+1. The bell loop runs through R1 to the optocoupler LED. While the button is held, the photo-transistor falls once per half-cycle of the AC (twice per full cycle).
 2. A GPIO interrupt on GPIO10 timestamps every falling edge into a queue.
 3. `press_detector` declares a press when four edges land inside a time window and a release after a short silence. A lone noise pulse, a short contact-bounce burst or one missing cycle cannot cause a false press or a false release.
 4. A 4 s lockout means a held or hammered button rings once.
