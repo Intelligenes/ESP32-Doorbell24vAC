@@ -23,7 +23,7 @@ pin 4 (collector) -> GPIO10, and R2 10k to 3V3        pin 3 (emitter) -> GND
 
 ## Audio
 
-The MAX98357A receives I2S at 22.05 kHz, 16-bit, the same sample in both slots. Its SD pin (GPIO7) is driven low between chimes, which silences idle hiss and cuts standby current. The default volume of 0.6 keeps the estimated amplifier peak near 1.5 W into 4 ohm. A 1 A charger covers that. At volume 1.0 into 4 ohm the amplifier can draw about 0.65 A at the 5 V rail, so use a charger rated 1 A or more and add the optional 470 uF capacitor.
+The MAX98357A receives I2S at 22.05 kHz, 16-bit, the same sample in both slots. Its SD pin (GPIO5) is driven low between chimes, which silences idle hiss and cuts standby current. The default volume of 0.6 keeps the estimated amplifier peak near 1.5 W into 4 ohm. A 1 A charger covers that. At volume 1.0 into 4 ohm the amplifier can draw about 0.65 A at the 5 V rail, so use a charger rated 1 A or more and add the optional 470 uF capacitor.
 
 ## Wiring the bell loop
 

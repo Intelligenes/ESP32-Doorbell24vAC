@@ -19,11 +19,13 @@ The phone charger powers the ESP32-S3 and the amplifier, so the bridge rectifier
 |---|---|
 | VIN | 5V |
 | GND | GND |
-| BCLK | GPIO4 |
-| LRC | GPIO5 |
-| DIN | GPIO6 |
-| SD | GPIO7 |
+| BCLK | GPIO8 |
+| LRC | GPIO9 |
+| DIN | GPIO7 |
+| SD | GPIO5 |
 | GAIN | leave open |
+
+These pins match an ESP32-S3 board whose header is silk-screened with plain GPIO numbers, with the amplifier mounted directly above the header: the LRC, BCLK, DIN, GAIN and SD pads then sit over GPIO9, 8, 7, 6 and 5, so each signal needs only a short jumper. GAIN stays unconnected (GPIO6 unused). The GND and VIN pads sit over GPIO4 and GPIO3, which must **not** be connected to them. Wire GND to a `G` pin and VIN to the `5V` pin instead. Any free GPIO works if you change the constants at the top of the sketch.
 
 Connect the speaker (4 or 8 ohm, 3 W) to the two screw pads or solder pads marked + and -. A 470 uF capacitor across VIN and GND helps if you ever raise the volume.
 

@@ -6,7 +6,7 @@ Tick each line you already own. Quantities are for one unit.
 
 | Done | Part | Spec that matters | Qty |
 |---|---|---|---|
-| [ ] | ESP32-S3 dev board | ESP32-S3-DevKitC-1 (N8, N8R2, N16R8) or equivalent. Needs 3V3, 5V, GND and GPIO 0, 4, 5, 6, 7, 10 | 1 |
+| [ ] | ESP32-S3 dev board | ESP32-S3-DevKitC-1 (N8, N8R2, N16R8) or equivalent. Needs 3V3, 5V, GND and GPIO 0, 5, 7, 8, 9, 10 | 1 |
 | [ ] | USB phone charger and cable | 5 V, 1 A or more, with a cable to the board's USB-C port | 1 |
 | [ ] | MAX98357A I2S amplifier breakout | The Adafruit-style 7-pin board (VIN, GND, SD, GAIN, DIN, BCLK, LRC) | 1 |
 | [ ] | Speaker | 4 or 8 ohm, 3 W, 40 to 57 mm full range | 1 |

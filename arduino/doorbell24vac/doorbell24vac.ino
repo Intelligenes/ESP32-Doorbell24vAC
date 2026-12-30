@@ -32,10 +32,13 @@
 // ---------------------------------------------------------------------------
 static const int SENSE_PIN = 10;      // optocoupler output
 static const int TEST_PIN = 0;        // BOOT button
-static const int I2S_BCLK_PIN = 4;    // MAX98357A BCLK
-static const int I2S_LRCK_PIN = 5;    // MAX98357A LRC
-static const int I2S_DOUT_PIN = 6;    // MAX98357A DIN
-static const int AMP_EN_PIN = 7;      // MAX98357A SD, high = amplifier on
+static const int I2S_BCLK_PIN = 8;    // MAX98357A BCLK
+static const int I2S_LRCK_PIN = 9;    // MAX98357A LRC
+static const int I2S_DOUT_PIN = 7;    // MAX98357A DIN
+static const int AMP_EN_PIN = 5;      // MAX98357A SD, high = amplifier on
+// With the amplifier mounted right above the header, its LRC, BCLK, DIN, GAIN
+// and SD pads sit over GPIO9, 8, 7, 6 and 5. GAIN stays unconnected, so GPIO6
+// is unused.
 
 static const float CHIME_VOLUME = 0.6f;       // 0.0 to 1.0
 static const uint32_t SAMPLE_RATE = 22050;    // Hz
